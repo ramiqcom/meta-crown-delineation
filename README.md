@@ -4,10 +4,10 @@ A Jupyter notebook that delineates individual tree crowns in a region of interes
 
 The notebook [`crown_delineation.ipynb`](crown_delineation.ipynb):
 
-1. Loads an ROI from `input/` and shows it on a satellite or OpenStreetMap basemap.
+1. Loads an ROI from `input/` and shows it on a static map with an Esri satellite basemap (matplotlib and contextily).
 2. Finds the Meta canopy height (CHM) tiles that cover the ROI in the public AWS bucket.
-3. Mosaics those tiles over the ROI, saves the result as a GeoTIFF and shows it on the map with a legend.
-4. Segments tree crowns with a watershed and marks each tree at its crown centroid.
+3. Mosaics those tiles over the ROI, saves the result as a GeoTIFF and maps it with a colour bar.
+4. Segments tree crowns with a watershed, marks each tree at its crown centroid and maps both.
 5. Plots histograms of tree height and crown area.
 
 The segmentation follows `rs_algorithm.tree_crown` in `remote-sensing-open-source-docker` (ported from gtreeram) and uses the same defaults.
@@ -65,6 +65,7 @@ All outputs are written to `output/`:
 | `meta_chm_<version>_mosaic.tif` | Meta CHM over the ROI, in the tile CRS (Web Mercator), Byte in metres, nodata 255 |
 | `tree_crowns.geojson` | Crown polygons in EPSG:4326 with `tree_id`, `tree_height` (m), `crown_area` (m²), `chm_source` |
 | `tree_centroids.geojson` | One point per tree at its crown centroid, same attributes |
+| `map_roi.png`, `map_chm.png`, `map_tree_crowns.png` | The static maps shown in the notebook |
 | `histograms.png` | Histograms of tree height and crown area |
 
 ## Method
@@ -87,4 +88,4 @@ The reference job first resamples the CHM to 1/111,000° with Lanczos and only t
 ## Data and licence
 
 - Meta and WRI, *High Resolution Canopy Height Maps*, AWS Open Data Registry: <https://registry.opendata.aws/dataforgood-fb-forests/>. The registry lists the licence as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The registry page describes the v1 release; check the licence and citation of v2 before you publish results from it.
-- Basemaps: Esri World Imagery and OpenStreetMap contributors.
+- Basemap: Esri World Imagery, fetched with contextily. Check the [Esri terms of use](https://www.esri.com/en-us/legal/terms/full-master-agreement) before publishing maps.

@@ -14,9 +14,7 @@ dependencies = [
     "shapely>=2.0",
     "mercantile",
     "matplotlib",
-    "folium",
-    "branca",
-    "mapclassify",
+    "contextily",
     "jupyterlab",
     "ipykernel",
 ]
