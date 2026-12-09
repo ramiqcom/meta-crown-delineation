@@ -1,0 +1,36 @@
+[project]
+name = "meta-crown-delineation"
+version = "0.1.0"
+description = "Notebook to delineate tree crowns from the Meta global canopy height map with a marker-controlled watershed"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-image",
+    "rasterio>=1.4",
+    "geopandas>=1.0",
+    "pyogrio",
+    "shapely>=2.0",
+    "mercantile",
+    "matplotlib",
+    "folium",
+    "branca",
+    "mapclassify",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[dependency-groups]
+dev = ["nbconvert"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Notebook-only project: no Python package to build
+[tool.setuptools]
+py-modules = []
+
+[tool.uv]
+package = false
